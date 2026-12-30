@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Velune</title>
+<meta name="description" content="Romance, erotic fiction and serials for adult readers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<style>
+/* Tokens */
+:root{color-scheme:dark;--bg:#1A1016;--card:#27171F;--text:#F3E7DC;--muted:#C4AEAC;--rose:#E0798C;--gold:#D9B26A;--line:#f3e7dc24;--serif:"Fraunces",Georgia,serif}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#F8EFE6;--card:#FFF9F3;--text:#2B1822;--muted:#69525B;--rose:#A23650;--gold:#765616;--line:#2b182224}}
+:root[data-theme=light]{color-scheme:light;--bg:#F8EFE6;--card:#FFF9F3;--text:#2B1822;--muted:#69525B;--rose:#A23650;--gold:#765616;--line:#2b182224}
+/* Base */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:1.0625rem/1.7 Karla,system-ui,sans-serif;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.6rem,8vw,5.5rem)}h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-block-end:1.25rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit;min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:99px;background:none;padding:.4rem 1.1rem}
+button{cursor:pointer;transition:background .3s ease-out,transform .3s ease-out}
+.primary,[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:var(--bg);font-weight:700}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 1.5rem;border-radius:99px;text-decoration:none}
+.wrap{width:min(100% - 2.5rem,78rem);margin-inline:auto}
+.skip{position:absolute;top:-9rem;background:var(--card);padding:.7rem;z-index:9}.skip:focus{top:1rem}
+/* Header and menu */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-block-end:1px solid var(--line);padding-block-start:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;gap:.5rem;min-height:4.5rem}
+.brand{font:italic 1.9rem var(--serif);text-decoration:none;margin-inline-end:auto}
+.links{display:none;gap:1.75rem;margin-inline-end:1rem}
+.links a,dialog a{text-decoration:none;min-height:44px;display:flex;align-items:center}
+dialog{background:var(--card);color:var(--text);border:0;width:min(20rem,85vw);height:100%;max-height:100%;margin:0;margin-inline-start:auto;padding:1.5rem}
+dialog::backdrop{background:#000a}
+@media(min-width:768px){.links{display:flex}.menu{display:none}}
+/* Hero */
+.hero{display:grid;gap:3rem;padding-block:clamp(3rem,8vw,6.5rem);align-items:center;background:radial-gradient(ellipse at 70% 45%,#e0798c33,transparent 62%)}
+.hero p{font-size:1.2rem;color:var(--muted);max-width:38ch;margin-block:1.5rem 2rem}
+.stack{display:flex;justify-content:center;padding-block:1rem}
+.stack .cover{width:min(34vw,13rem)}
+.stack .cover:nth-child(1){transform:rotate(-9deg) translate(12%,6%)}
+.stack .cover:nth-child(2){z-index:1}
+.stack .cover:nth-child(3){transform:rotate(9deg) translate(-12%,6%)}
+@media(min-width:900px){.hero{grid-template-columns:1.1fr 1fr}}
+/* Book covers */
+.cover{aspect-ratio:2/3;border-radius:4px 16px 16px 4px;padding:1rem;display:flex;flex-direction:column;justify-content:space-between;text-align:center;color:#F9EDE2;background:radial-gradient(circle at 50% 30%,#fff3,transparent 45%),linear-gradient(155deg,var(--a),var(--b));box-shadow:inset 8px 0 12px -8px #000a,0 20px 35px -18px #000;container-type:inline-size;border:0;width:100%}
+.cover b{font:italic 400 13cqi/1.15 var(--serif);margin-block:auto}
+.cover small{font-size:max(.75rem,6cqi);font-variant:small-caps;letter-spacing:.08em;border-block-start:1px solid #fff6;padding-block-start:.4rem}
+/* Library */
+section{padding-block-start:4.5rem;scroll-margin-top:4rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-block-end:2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:2.5rem 2rem}
+.book{max-width:18rem;width:100%;margin-inline:auto}
+.book>a{display:block;text-decoration:none;transition:transform .35s ease-out}.book>a:hover{transform:translateY(-8px)}
+.book h3{font-size:1.3rem;margin-block:1rem .25rem}.book p,.meta{color:var(--muted)}
+.dots{color:var(--rose);letter-spacing:.15em}
+.letter{margin-block-start:5rem;padding:clamp(1.5rem,6vw,4rem);border-radius:20px;background:var(--card);text-align:center}
+.letter form{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}.letter input{flex:0 1 22rem}
+/* Reader */
+#progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);z-index:8}
+[dir=rtl] #progress{transform-origin:right}
+.reader{max-width:68ch;margin:2rem auto;font-size:var(--size,1.2rem)}
+.reader h1{margin-block:1rem}.reader .story p{margin-block:1.3em}
+.story p:first-child::first-letter{font:3.4em/.9 var(--serif);float:inline-start;margin-inline-end:.1em;color:var(--rose)}
+[lang=ar] .story p::first-letter{all:unset}
+blockquote{font:italic 1.4em/1.5 var(--serif);border-inline-start:1px solid var(--gold);padding-inline-start:1.25rem;margin-block:1.5em}
+.tools{display:flex;gap:.5rem;justify-content:flex-end;margin-block-start:1.5rem}
+footer{margin-block-start:5rem;border-block-start:1px solid var(--line);padding-block:2rem max(2rem,env(safe-area-inset-bottom));color:var(--muted);text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Search, quote band, footer */
+#search{width:min(100%,24rem);display:block;margin-block-end:1rem}
+.band{margin-block-start:5rem;padding:clamp(2.5rem,7vw,5rem) 1.5rem;border-radius:20px;text-align:center;color:#F9EDE2;background:radial-gradient(circle at 20% 0,#e0798c55,transparent 55%),linear-gradient(135deg,#4A1C33,#1f1020)}
+.band blockquote{border:0;padding:0;max-width:24ch;margin:0 auto 1.5rem;font-size:clamp(1.7rem,4.5vw,3rem)}
+footer{background:var(--card);text-align:start;padding-block-start:4rem}
+.cols{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr))}
+.cols h3{color:var(--text);margin-block-end:.75rem}
+.cols a,.cols button{display:flex;align-items:center;min-height:44px;border:0;padding:0;border-radius:0;text-decoration:none;text-align:start}
+.cols a:hover,.cols button:hover{color:var(--rose)}
+.base{border-block-start:1px solid var(--line);margin-block-start:2.5rem;padding-block-start:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+#info{height:fit-content;max-height:85vh;width:min(36rem,92vw);margin:auto;border-radius:20px}
+#info h2{margin-block:1rem}#info p{margin-block-end:1rem}
+/* Visual polish */
+header{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.links a{position:relative}.links a::after{content:"";position:absolute;inset-inline:0;bottom:6px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s ease-out}
+.links a:hover::after,.links a:focus-visible::after{transform:scaleX(1)}
+h2{display:flex;align-items:center;gap:1.25rem}h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.letter h2::before{content:"";flex:1;height:1px;background:var(--line)}
+/* Cover art: one motif per genre */
+.cover{position:relative;overflow:hidden;isolation:isolate}
+.cover::before{content:"";position:absolute;z-index:-1;width:62%;aspect-ratio:1;left:19%;top:19%;border:1px solid #f9ede255;border-radius:50%}
+.cover::after{content:"";position:absolute;inset:.6rem .6rem .6rem .85rem;border:1px solid #f9ede230;border-radius:2px 10px 10px 2px;pointer-events:none}
+.g1::before{border-radius:50% 50% 0 0;aspect-ratio:3/4}
+.g2::before{box-shadow:1.5rem 0 0 -1px #f9ede214,-1.5rem 0 0 -1px #f9ede214}
+.g3::before{border-radius:0;width:44%;left:28%;top:27%;transform:rotate(45deg)}
+.g4::before{box-shadow:0 0 0 .7rem #0000,0 0 0 calc(.7rem + 1px) #f9ede233,0 0 0 1.5rem #0000,0 0 0 calc(1.5rem + 1px) #f9ede222}
+/* Hero fan opens on hover */
+.stack .cover{transition:transform .4s ease-out}
+.stack:hover .cover:nth-child(1){transform:rotate(-13deg) translate(2%,5%)}
+.stack:hover .cover:nth-child(2){transform:translateY(-10px)}
+.stack:hover .cover:nth-child(3){transform:rotate(13deg) translate(-2%,5%)}
+/* Hero fan: photo front faces */
+.cover.photo{background-size:cover;background-position:center}
+.cover.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;z-index:-2;border-radius:inherit;display:block}
+.cover.photo::before{inset:0;width:100%;height:100%;aspect-ratio:auto;left:0;top:0;transform:none;border:0;border-radius:0;box-shadow:none;background:linear-gradient(180deg,#000000a8,#0000 34%,#0000 48%,#000000b8)}
+.cover.photo b,.cover.photo small{text-shadow:0 1px 8px #000d,0 0 2px #000a}
+/* Cards and filters */
+.book{display:flex;flex-direction:column}.book>button{margin-block-start:auto;align-self:flex-start}
+.book p{margin-block-end:.6rem}
+button:hover{transform:translateY(-2px)}.cta{transition:transform .3s ease-out}.cta:hover{transform:translateY(-2px)}
+@media(max-width:767px){.filters{flex-wrap:nowrap;overflow-x:auto;padding:5px;scrollbar-width:none}.filters button{flex:none}}
+/* Candlelight hero and mood picker */
+.hero{position:relative;isolation:isolate;--x:70%;--y:40%;background:radial-gradient(30rem circle at var(--x) var(--y),#d9b26a30,transparent 70%),radial-gradient(ellipse at 70% 45%,#e0798c38,transparent 62%)}
+.hero h1{font-size:clamp(3rem,9vw,6.5rem);font-style:italic}
+.cta{min-height:54px!important;padding-inline:2rem!important;box-shadow:0 12px 30px -10px var(--rose)}
+.moods{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.moods a{min-height:11rem;display:flex;align-items:flex-end;padding:1.5rem;border-radius:20px;text-decoration:none;color:#F9EDE2;font:italic 1.7rem/1.25 var(--serif);background:radial-gradient(circle at 85% 15%,#fff4,transparent 35%),linear-gradient(150deg,var(--a),var(--b));transition:transform .35s ease-out}
+.moods a:hover{transform:translateY(-6px)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip"></a>
+<div id="progress" aria-hidden="true"></div>
+<header><div class="wrap bar">
+<a class="brand" href="#home">Velune</a>
+<nav class="links"></nav>
+<button id="lang"></button>
+<button id="theme">◐</button>
+<button class="menu">☰</button>
+</div></header>
+<dialog><button id="close">✕</button><nav></nav></dialog>
+
+<main id="main" class="wrap" tabindex="-1">
+<div id="homeView">
+<div class="hero"><div><h1 data-t="hero"></h1><p data-t="sub"></p><a href="#story-0" class="primary cta" data-t="start"></a></div><div class="stack" aria-hidden="true"></div></div>
+<section><h2 data-t="mood"></h2><div class="moods"></div></section>
+<section id="library"><h2 data-t="library"></h2><input id="search" type="search"><div class="filters" role="group"></div><div class="grid"></div><p id="none" role="status" data-t="none" hidden></p></section>
+<aside class="band"><blockquote data-t="quote"></blockquote><a class="cta primary" href="#story-0" data-t="start"></a></aside>
+<section id="letter" class="letter"><h2 data-t="news"></h2><form><input type="email" required autocomplete="email"><button class="primary" data-t="join"></button></form><p role="status" id="sent" hidden data-t="sent"></p></section>
+</div>
+<article id="storyView" class="reader" hidden></article>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="#home">Velune</a><p data-t="about"></p></div>
+<div><h3 data-t="explore"></h3><div id="fnav"></div></div>
+<div><h3 data-t="genres"></h3><div id="fcats"></div></div>
+<div><h3 data-t="legal"></h3><div id="flegal"></div></div>
+</div>
+<div class="base"><span>© 2026 Velune</span><span data-t="adult"></span><a href="#home" data-t="up"></a></div>
+</div></footer>
+<dialog id="info" aria-labelledby="ititle"><button id="iclose">✕</button><h2 id="ititle"></h2><div id="ibody"></div></dialog>
+
+
+<script>
+const T={
+en:{quote:"“You can stay by the fire, or you can stay by me.”",none:"No stories match. Try another word or category.",search:"Search stories",about:"Romance and erotic fiction for grown-ups, told without hurry.",explore:"Explore",genres:"Categories",legal:"The fine print",up:"Back to top",
+docs:[["Terms of use",["Eligibility: you must be at least 18, or the age of majority where you live.","Content: stories are fiction, depict adults only and belong to their authors. Do not copy or republish them without permission.","Liability: the site is provided as is, to the extent the law allows."]],["Privacy",["What we store: your language, theme and saved stories stay in your browser. The signup form in this preview sends nothing.","Third parties: fonts load from Google, which receives your IP address.","Your choices: clear your browser storage at any time to remove saved settings."]],["Cookies",["This site sets no cookies.","It uses browser local storage only to remember language, theme and saved stories. No advertising or analytics trackers are used."]]],skip:"Skip to content",home:"Home",library:"The library",news:"One story, every Friday night",hero:"Stories that take their time",sub:"Romance and erotic fiction for adults who like the wanting as much as the having.",start:"Read tonight’s story",join:"Subscribe",email:"Your email address",sent:"This is a preview, so no address was saved.",adult:"For readers 18 and over. All characters are adults.",all:"All",cats:["Romance","Erotic fiction","Slow-burn","Flash fiction","Serials"],min:"min read",heat:"Heat",back:"Back to the library",soon:"The full story is coming soon.",menu:"Menu",close:"Close",theme:"Switch light or dark theme",bigger:"Larger text",smaller:"Smaller text",other:"العربية"},
+ar:{quote:"«ابقي قرب النار، أو ابقي قربي».",none:"لا توجد قصص مطابقة. جرّب كلمة أو تصنيفًا آخر.",search:"ابحث في القصص",about:"رومانسية وأدب حسّي للبالغين، يُروى على مهل.",explore:"استكشف",genres:"التصنيفات",legal:"الشروط والسياسات",up:"العودة إلى الأعلى",
+docs:[["شروط الاستخدام",["يجب ألا يقل عمرك عن ١٨ سنة أو سن الرشد في بلدك.","القصص خيالية، وشخصياتها بالغة، وحقوقها لمؤلفيها. لا تنسخها دون إذن.","يُقدَّم الموقع كما هو، في حدود ما يسمح به القانون."]],["الخصوصية",["تبقى اللغة والمظهر والقصص المحفوظة في متصفحك. نموذج الاشتراك التجريبي لا يرسل شيئًا.","تُحمَّل الخطوط من Google التي تتلقى عنوان IP الخاص بك.","يمكنك مسح تخزين المتصفح في أي وقت."]],["ملفات الارتباط",["لا يضع هذا الموقع ملفات ارتباط.","يستخدم التخزين المحلي لحفظ اللغة والمظهر والقصص المحفوظة فقط، دون إعلانات أو تتبّع."]]],skip:"انتقل إلى المحتوى",home:"الرئيسية",library:"المكتبة",news:"حكاية كل ليلة جمعة",hero:"حكايات على مهل",sub:"رومانسية وأدب حسّي لقرّاء بالغين يحبون الشوق بقدر الوصال.",start:"اقرأ حكاية الليلة",join:"اشترك",email:"بريدك الإلكتروني",sent:"هذه نسخة تجريبية ولم يُحفظ أي عنوان.",adult:"للقرّاء من سن ١٨ فما فوق. جميع الشخصيات بالغة.",all:"الكل",cats:["رومانسية","أدب حسّي","على نار هادئة","قصص قصيرة جدًا","مسلسلات"],min:"دقائق قراءة",heat:"الحرارة",back:"العودة إلى المكتبة",soon:"القصة الكاملة قريبًا.",menu:"القائمة",close:"إغلاق",theme:"تبديل المظهر",bigger:"تكبير الخط",smaller:"تصغير الخط",other:"English"}};
+// category, heat, minutes, colours, then [title, teaser] per language
+const S=[
+[2,3,3,"#9B3F5C","#2E1430",["The lighthouse keeper’s guest","A storm, one dry bed and very good manners."],["ضيفة حارسة المنارة","عاصفة وفراش واحد وأدب جمّ."]],
+[1,4,6,"#C2674E","#4A1522",["Room Nine, after midnight","Two rival sommeliers, one booking error."],["الغرفة التاسعة","متنافسان وخطأ في الحجز."]],
+[4,2,14,"#355066","#1B1530",["Letters from the night train","Part four: she finally signs her name."],["رسائل من قطار الليل","أخيرًا توقّع باسمها."]],
+[3,3,4,"#8A6A32","#35180F",["What the tailor measured","He took his time, and she let him."],["ما قاسه الخيّاط","تمهّل، وتركته يفعل."]],
+[0,1,8,"#4F6B54","#14282A",["The orchard in September","Old flames, both forty, one last harvest."],["البستان في أيلول","حبيبان قديمان وحصاد أخير."]]];
+const BODY={
+en:["The rain had been arguing with the windows for an hour when Inès gave up on the last ferry. She was thirty-four, soaked to the knees, and carrying a manuscript that mattered more than her shoes.","The woman who opened the door asked no questions. She set the manuscript near the stove, and only then looked at Inès properly, as if there were no hurry left anywhere in the world.","“You can stay by the fire,” Noor said, “or you can stay by me.”","They shared the brandy from one glass because the other had a crack. Their fingers met on the stem. Neither moved away, and neither pretended not to have noticed.","Later, when the lamp had burned low, Noor turned it down the rest of the way. “Tell me to stop,” she said. Inès did not."],
+ar:["ظل المطر يجادل النوافذ ساعة حتى يئست إيناس من آخر عبّارة. كانت في الرابعة والثلاثين، مبتلة حتى ركبتيها، وتحمل مخطوطة أغلى من حذائها.","لم تسأل المرأة التي فتحت الباب شيئًا. وضعت المخطوطة قرب الموقد، ثم نظرت إلى إيناس على مهل.","قالت نور: «ابقي قرب النار، أو ابقي قربي».","تقاسمتا الشراب من كأس واحدة. تلامست أصابعهما، ولم تبتعد أي منهما.","لاحقًا خفتت نور المصباح تمامًا وقالت: «قولي لي أن أتوقف». لم تقل إيناس."]};
+
+Object.assign(T.en,{save:"Save story",unsave:"Saved",saved:"My shelf",again:"Read next"});
+Object.assign(T.ar,{save:"احفظ القصة",unsave:"محفوظة",saved:"رفّي",again:"القصة التالية"});
+// Full text for stories 1–4
+const MORE={
+en:[
+["The hotel had one Room Nine and two reservations for it. Julien recognised her before she turned: Sabine, who had beaten him in Lyon by a single vintage.","She proposed a blind tasting, winner takes the bed. He poured. She closed her eyes, and he forgot to watch the glass.","“Burgundy,” she said at last, very close. “And you’re hoping I’m wrong.” She was right on both counts. Nobody took the chair."],
+["For three weeks the letters had come unsigned, slipped under the door of compartment twelve. Theo answered each one on the back of a timetable.","Tonight the corridor lamp flickered and there she stood, ink on her thumb, holding the fourth letter herself.","“Anouk,” she said, giving him the name like a key. The next station was two hours away. He shut the door."],
+["Matteo measured twice. He said it was habit. Clara, who had ordered three suits since spring, said nothing about habits.","The tape crossed her shoulders, then circled her waist, and rested there a breath longer than arithmetic required.","“You could simply ask me to dinner,” she told the mirror. He wrote down one last number, and it was hers."],
+["Ruth and Daniel had not shared a harvest in eighteen years. The pears had not noticed; they came in heavy, as before.","They worked the same row without discussing it. At dusk he handed her the best one, already sliced, the way she used to like it.","“You remembered,” she said. “I never managed the other thing,” said Daniel. She took his sticky hand and led him indoors."]],
+ar:[
+["في الفندق غرفة تاسعة واحدة وحجزان لها. عرفها جوليان قبل أن تلتفت: سابين، التي هزمته في ليون.","اقترحت اختبار تذوّق، والفائز ينال الفراش. صبّ الكأس، وأغمضت عينيها، فنسي أن ينظر إلى الكأس.","قالت قريبًا جدًا: «أنت تتمنى أن أخطئ». وكانت محقة. لم ينم أحد على الكرسي."],
+["ثلاثة أسابيع والرسائل تأتي بلا توقيع تحت باب المقصورة. وكان ثيو يرد على ظهر جدول المواعيد.","الليلة ارتعش ضوء الممر، فإذا هي واقفة، على إبهامها حبر، وفي يدها الرسالة الرابعة.","قالت: «أنوك»، كمن يسلّمه مفتاحًا. المحطة التالية بعد ساعتين. فأغلق الباب."],
+["كان ماتيو يقيس مرتين. قال إنها عادة. وكلارا، التي طلبت ثلاث بدلات منذ الربيع، لم تعلّق.","مرّ الشريط على كتفيها ثم حول خصرها، وبقي هناك لحظة أطول مما يقتضيه الحساب.","قالت للمرآة: «يمكنك ببساطة أن تدعوني إلى العشاء». فدوّن رقمًا أخيرًا، وكان رقمها."],
+["لم يتشارك روث ودانيال حصادًا منذ ثمانية عشر عامًا. لم ينتبه الكمّثرى، فجاء وفيرًا كعادته.","عملا في الصف نفسه دون اتفاق. وعند الغروب ناولها أجمل حبة مقطّعة كما كانت تحب.","قالت: «ما زلت تذكر». قال: «لم أستطع أن أنسى». أمسكت يده ومضت به إلى الداخل."]]};
+Object.assign(T.en,{mood:"What are you in the mood for?",moods:["Something tender","Something heated","Something that lingers"]});
+Object.assign(T.ar,{mood:"ما الذي تشتهي قراءته الليلة؟",moods:["شيء رقيق","شيء ملتهب","شيء يطول أثره"]});
+let saved=[];
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s), root=document.documentElement;
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+let lang=store.get('lang')||(navigator.language.startsWith('ar')?'ar':'en'), filter=-1, query='', size=1.2;
+try{saved=JSON.parse(store.get('saved'))||[]}catch{}
+if(store.get('theme'))root.dataset.theme=store.get('theme');
+const text=s=>s[lang==='ar'?6:5];
+const mark=i=>`<button data-s="${i}" aria-pressed="${saved.includes(+i)}">${saved.includes(+i)?'♥ '+T[lang].unsave:'♡ '+T[lang].save}</button>`;
+const cover=(s,t)=>`<div class="cover g${s[0]}" style="--a:${s[3]};--b:${s[4]}"><small>Velune</small><b>${text(s)[0]}</b><small>${t.cats[s[0]]}</small></div>`;
+// front faces for the hero fan, in stack order
+const PICS=['doggystyle.webp','facesitting.jpg','sucking.jpg'];
+const photoCover=(s,t,i)=>`<div class="cover photo g${s[0]}" style="--a:${s[3]};--b:${s[4]}"><img src="picture/${PICS[i]}" alt="" loading="eager" decoding="async" onerror="this.remove()"><small>Velune</small><b>${text(s)[0]}</b><small>${t.cats[s[0]]}</small></div>`;
+const dots=(n,t)=>`<span class="dots" role="img" aria-label="${t.heat} ${n}/5">${'●'.repeat(n)}${'○'.repeat(5-n)}</span>`;
+
+function render(){
+  const t=T[lang], id=location.hash.match(/^#story-(\d)$/), s=id&&S[id[1]];
+  root.lang=lang; root.dir=lang==='ar'?'rtl':'ltr';
+  $$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+  $$('.links, dialog nav').forEach(n=>n.innerHTML=`<a href="#home">${t.home}</a><a href="#library">${t.library}</a><a href="#letter">${t.join}</a>`);
+  $('#lang').textContent=t.other;
+  for(const [sel,k] of [['.menu','menu'],['#close','close'],['#theme','theme']])$(sel).setAttribute('aria-label',t[k]);
+  for(const [sel,v] of [['.letter input',t.email],['#search',t.search]]){$(sel).placeholder=v;$(sel).setAttribute('aria-label',v)}
+  $('#iclose').setAttribute('aria-label',t.close);
+  $('#fnav').innerHTML=$('.links').innerHTML;
+  $('#fcats').innerHTML=t.cats.map((c,i)=>`<button data-c="${i}">${c}</button>`).join('');
+  $('#flegal').innerHTML=t.docs.map((d,i)=>`<button data-l="${i}">${d[0]}</button>`).join('');
+  $('.stack').innerHTML=[S[1],S[0],S[2]].map((x,i)=>photoCover(x,t,i)).join('');
+  $('.moods').innerHTML=[4,1,2].map((n,i)=>`<a href="#story-${n}" style="--a:${S[n][3]};--b:${S[n][4]}">${t.moods[i]}</a>`).join('');
+  $('.filters').innerHTML=[t.all,...t.cats].map((c,i)=>`<button data-f="${i-1}" aria-pressed="${filter===i-1}">${c}</button>`).join('')+`<button data-f="-2" aria-pressed="${filter===-2}">♥ ${t.saved}</button>`;
+  $('.grid').innerHTML=S.map((x,i)=>(filter===-1||x[0]===filter||(filter===-2&&saved.includes(i)))&&text(x).join(' ').toLowerCase().includes(query)?`<article class="book"><a href="#story-${i}">${cover(x,t)}<h3>${text(x)[0]}</h3></a><p>${text(x)[1]}</p><p>${x[2]} ${t.min} ${dots(x[1],t)}</p>${mark(i)}</article>`:'').join('');
+  $('#none').hidden=!!$('.grid').innerHTML; $('#homeView').hidden=!!s; $('#storyView').hidden=!s;
+  if(s){
+    const body=id[1]==='0'?BODY[lang].map((p,i)=>i===2?`<blockquote>${p}</blockquote>`:`<p>${p}</p>`).join(''):MORE[lang][id[1]-1].map(p=>`<p>${p}</p>`).join('');
+    $('#storyView').innerHTML=`<a href="#library">${t.back}</a><div class="tools"><button data-z="-.1" aria-label="${t.smaller}">A−</button><button data-z=".1" aria-label="${t.bigger}">A+</button></div><h1>${text(s)[0]}</h1><p class="meta">${t.cats[s[0]]}, ${s[2]} ${t.min} ${dots(s[1],t)}</p><div class="story">${body}</div><div class="tools">${mark(id[1])}<a class="cta primary" href="#story-${(+id[1]+1)%S.length}">${t.again}</a></div>`;
+  }
+  progress();
+}
+function progress(){
+  const max=root.scrollHeight-innerHeight;
+  $('#progress').style.transform=`scaleX(${!$('#storyView').hidden&&max>0?scrollY/max:0})`;
+}
+function route(){
+  $('dialog').close(); render();
+  const target=$('#homeView').hidden?null:$(location.hash==='#library'?'#library':location.hash==='#letter'?'#letter':null);
+  target?target.scrollIntoView():location.hash!=='#main'&&scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange',route);
+addEventListener('scroll',progress,{passive:true});
+addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(e.target.closest('dialog a'))$('dialog').close(); if(!b)return;
+  if(b.dataset.s){const i=+b.dataset.s;saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];store.set('saved',JSON.stringify(saved));render();$(`[data-s="${i}"]`)?.focus()}
+  if(b.dataset.c){filter=+b.dataset.c;query=$('#search').value='';if(location.hash!=='#library')location.hash='library';else route();render();$('#library').scrollIntoView()}
+  if(b.dataset.l){const d=T[lang].docs[b.dataset.l];$('#ititle').textContent=d[0];$('#ibody').innerHTML=d[1].map(x=>`<p>${x}</p>`).join('');$('#info').showModal()}
+  if(b.dataset.f){filter=+b.dataset.f;render();$(`[data-f="${filter}"]`).focus()}
+  if(b.dataset.z){size=Math.min(1.6,Math.max(1,size+ +b.dataset.z));$('#storyView').style.setProperty('--size',size+'rem')}
+});
+$('#lang').onclick=()=>{lang=lang==='en'?'ar':'en';store.set('lang',lang);render()};
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme)};
+$('.menu').onclick=()=>$('dialog').showModal();
+$('#iclose').onclick=()=>$('#info').close();
+$('#search').oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
+$('#close').onclick=()=>$('dialog').close();
+$('.letter form').onsubmit=e=>{e.preventDefault();$('#sent').hidden=false};
+$('.hero').onpointermove=e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--x',e.clientX-r.left+'px');e.currentTarget.style.setProperty('--y',e.clientY-r.top+'px')};
+route();
+</script>
+</body>
+</html>
